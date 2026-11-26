@@ -195,3 +195,54 @@ body {
   background: rgb(100 116 139 / 0.7);
   background-clip: content-box;
 }
+
+/* ============================================================
+   Thème de Noël (composant ChristmasTheme, 25 nov. → 7 déc.)
+   ============================================================ */
+.noel-garland {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: 14px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8px;
+  pointer-events: none;
+  border-top: 2px solid #166534;
+}
+.noel-bulb {
+  width: 7px;
+  height: 10px;
+  margin-top: 1px;
+  border-radius: 0 0 50% 50%;
+  box-shadow: 0 2px 8px 1px currentColor;
+  animation: noel-twinkle 1.6s ease-in-out infinite;
+}
+.noel-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+}
+.noel-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(148, 163, 184, 0.9);
+  animation-name: noel-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes noel-fall {
+  to { transform: translate3d(var(--noel-drift, 0), 105vh, 0); }
+}
+@keyframes noel-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noel-snow { display: none; }
+  .noel-bulb { animation: none; }
+}

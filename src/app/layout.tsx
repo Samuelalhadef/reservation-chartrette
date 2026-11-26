@@ -4,6 +4,7 @@ import "./globals.css";
 import HelpChat from "@/components/HelpChat";
 import Footer from "@/components/Footer";
 import SessionProvider from "@/components/SessionProvider";
+import ChristmasTheme from "@/components/ChristmasTheme";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -33,6 +34,7 @@ export default function RootLayout({
             <Footer />
           </div>
           <HelpChat />
+          <ChristmasTheme />
         </SessionProvider>
       </body>
     </html>
